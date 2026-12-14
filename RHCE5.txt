@@ -5404,13 +5404,13 @@ mysql> \q
 
 
 # Change MySQL root password
-/usr/bin/mysqladmin -u root password 'abc123'
+/usr/bin/mysqladmin -u root password 'xxxxx'
 
 # Log into MySQL with new root password
 mysql -u root -p
 
 # Set password for root user for specific host
-mysql> set password for 'root'@'linuxcbtserv2.internal' = password('abc123');
+mysql> set password for 'root'@'linuxcbtserv2.internal' = password('xxxxx');
 
 # Show users and their passwords after password changes
 mysql> select user, host, password from mysql.user;
@@ -5489,7 +5489,7 @@ less /etc/php.d/mysql.ini
 less /etc/php.d/mysqli.ini
 
 # Access MySQL database and execute a query to select all records from 'contacts' table
-mysql -pabc123 -e 'select * from contacts' addressBook
+mysql -pxxxxx -e 'select * from contacts' addressBook
 
 # List detailed information about /var/www/html/ directory
 ls -ld /var/www/html/
@@ -5503,7 +5503,7 @@ vi /var/www/html/addressbook/addressbook.php
 <?php 
 #initiate instance of MYSQLI module
 # this step is toutmount to using mysql from the CLI to connect to the server
-$mysqli = new mysqli(`127.0.0.1`,`root`,`abc123`,`addressBook`);
+$mysqli = new mysqli(`127.0.0.1`,`root`,`xxxxx`,`addressBook`);
 # connection check routine
 If (mysali_connect_errno())
 {printf (“connection failed:%s\n”, mysql_connect_error());
@@ -5546,7 +5546,7 @@ chown linuxcbt /var/www/html/addressbook/
 # This step should display the PHP script output
 
 # Access MySQL database interactively and show tables in 'addressBook' database
-mysql -pabc123 -h 127.0.0.1 addressBook
+mysql -pxxxxx -h 127.0.0.1 addressBook
 mysql> show tables;
 mysql> exit
 
@@ -5584,7 +5584,7 @@ setsebool -P httpd_can_network_connect_db on
 cat /var/www/html/addressbook/addressbook.php
 
 # Access MySQL client without specifying a database (interactive mode)
-mysql -pabc123
+mysql -pxxxxx
 mysql> \q
 
 # Disable SELinux booleans after testing (if needed)

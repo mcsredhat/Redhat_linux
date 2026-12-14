@@ -22,14 +22,14 @@ sudo less /etc/php.d/mysqli.ini
 sudo vi ~/.my.cnf
 [client]
 user = root
-password = abc123
+password = xxxxx
 
 sudo chmod 600 ~/.my.cnf
 
 # Access MySQL database and execute a query to select all records from 'contacts' table
 sudo mysql -u root -p -e 'select * from contacts' addressBook
 
-mysql -pabc123 -e 'select * from contacts' addressBook
+mysql -pxxxxx -e 'select * from contacts' addressBook
 
 # List detailed information about /var/www/html/ directory
 ls -ld /var/www/html/
@@ -43,7 +43,7 @@ sudo vi /var/www/html/addressbook/addressbook.php
 <?php 
 // Initiate instance of MYSQLI module
 // This step is equivalent to using mysql from the CLI to connect to the server
-$mysqli = new mysqli('127.0.0.1', 'root', 'abc123', 'addressBook');
+$mysqli = new mysqli('127.0.0.1', 'root', 'xxxxx', 'addressBook');
 
 // Connection check routine
 if (mysqli_connect_errno()) {
@@ -92,7 +92,7 @@ sudo chown cloud_user /var/www/html/addressbook/
 # This step should display the PHP script output
 
 # Access MySQL database interactively and show tables in 'addressBook' database
-sudo mysql -u root -pabc123 -h 127.0.0.1 addressBook
+sudo mysql -u root -pxxxxx -h 127.0.0.1 addressBook
 mysql> show tables;
 mysql> exit
 
@@ -148,7 +148,7 @@ sudo systemctl restart httpd
 
 
 # Access MySQL client without specifying a database (interactive mode)
-mysql -pabc123
+mysql -pxxxxx
 mysql> \q
 
 # Disable SELinux booleans after testing (if needed)

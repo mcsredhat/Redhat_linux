@@ -57,13 +57,13 @@ mysql> \q
 
 
 # Change MySQL ansible password
-/usr/bin/mysqladmin -u ansible password 'abc123'
+/usr/bin/mysqladmin -u ansible password 'xxxxx'
 
 # Log into MySQL with new ansible password
 mysql -u ansible -p  # password = press enter
 
 # Set password for ansible user for specific host
-mysql> ALTER USER 'ansible'@'localhost' IDENTIFIED BY 'abc123';
+mysql> ALTER USER 'ansible'@'localhost' IDENTIFIED BY 'xxxxx';
 
 # Show users and their passwords after password changes
 mysql> SELECT User, Host FROM mysql.user WHERE User = 'ansible';
@@ -79,7 +79,7 @@ mysql> \q
 
 
 # Log into MySQL as ansible
-mysql -u qnsible -p # password= abc123
+mysql -u qnsible -p # password= xxxxx
 
 # Create a new database
 mysql> create database addressBook;

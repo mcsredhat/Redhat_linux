@@ -47,11 +47,11 @@ EOF
 
 ### Managing MySQL Users and Passwords ###
 echo "Changing MySQL root password..."
-/usr/bin/mysqladmin -u root password 'abc123'
+/usr/bin/mysqladmin -u root password 'xxxxx'
 
 echo "Logging into MySQL with new root password..."
-mysql -u root -p'abc123' <<EOF
-ALTER USER 'root'@'localhost' IDENTIFIED BY 'abc123';
+mysql -u root -p'xxxxx' <<EOF
+ALTER USER 'root'@'localhost' IDENTIFIED BY 'xxxxx';
 SELECT User, Host FROM mysql.user WHERE User = 'root';
 FLUSH PRIVILEGES;
 \q
@@ -59,7 +59,7 @@ EOF
 
 ### Creating and Managing Databases and Tables ###
 echo "Logging into MySQL and creating database 'addressBook'..."
-mysql -u root -p'abc123' <<EOF
+mysql -u root -p'xxxxx' <<EOF
 CREATE DATABASE addressBook;
 USE addressBook;
 
